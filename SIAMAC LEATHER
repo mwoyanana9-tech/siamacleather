@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAMAC LEATHER - Premium Leather Catalog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        leather: {
+                            50: '#faf6f1',
+                            100: '#f0e6d6',
+                            200: '#e0ccb0',
+                            300: '#c9a87a',
+                            400: '#b8925a',
+                            500: '#a07d45',
+                            600: '#8a6835',
+                            700: '#6e522b',
+                            800: '#5a4326',
+                            900: '#4a3822',
+                            950: '#2a1f12',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .animate-slide-left { animation: slideInLeft 0.8s ease-out forwards; }
+        .animate-slide-right { animation: slideInRight 0.8s ease-out forwards; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 2s infinite; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+        .delay-900 { animation-delay: 0.9s; }
+        .delay-1000 { animation-delay: 1.0s; }
+        .hero-bg {
+            background:
+                linear-gradient(135deg, rgba(20,12,5,0.92) 0%, rgba(42,31,18,0.88) 30%, rgba(58,42,22,0.85) 60%, rgba(30,18,8,0.93) 100%),
+                url('https://z-cdn-media.chatglm.cn/files/d61a3d5b-06e9-4062-8d7e-62655ed91053.jpg?auth_key=1879593381-0ddb75dc33a74a0992f631ccf42efbdd-0-81ace43c2d68ea0b56026e9d46638629');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .leather-texture-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .product-card { transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .product-card:hover { transform: translateY(-8px); }
+        .product-card:hover .card-img { transform: scale(1.08); }
+        .product-card:hover .card-overlay { opacity: 1; }
+        .product-card:hover .premium-badge { background: linear-gradient(135deg, #c9a87a, #a07d45); }
+        .card-img { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .card-overlay { opacity: 0; transition: opacity 0.3s ease; }
+        .nav-scrolled {
+            background: rgba(20,12,5,0.95) !important;
+            backdrop-filter: blur(20px) !important;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3) !important;
+        }
+        .premium-badge {
+            background: linear-gradient(135deg, #b8925a, #8a6835);
+            transition: all 0.3s ease;
+        }
+        .shimmer-btn {
+            background: linear-gradient(110deg, #c9a87a 0%, #e0ccb0 25%, #c9a87a 50%, #e0ccb0 75%, #c9a87a 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+        .review-card { transition: all 0.3s ease; }
+        .review-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        .modal-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-backdrop.active { opacity: 1; pointer-events: all; }
+        .modal-content { transform: scale(0.9) translateY(20px); transition: transform 0.3s ease; }
+        .modal-backdrop.active .modal-content { transform: scale(1) translateY(0); }
+        .toast { transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+        .toast.show { transform: translateX(0); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #2a1f12; }
+        ::-webkit-scrollbar-thumb { background: #8a6835; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a07d45; }
+        .whatsapp-float { animation: pulse-glow 2s infinite; }
+        .text-gradient {
+            background: linear-gradient(135deg, #c9a87a, #e0ccb0, #c9a87a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-800 overflow-x-hidden">
+
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="background: transparent;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-leather-300 to-leather-600 flex items-center justify-center shadow-lg group-hover:shadow-leather-400/30 transition-shadow duration-300">
+                        <span class="text-white font-bold text-lg font-display">S</span>
+                    </div>
+                    <span class="text-white font-display font-bold text-xl tracking-wider hidden sm:block">SIAMAC LEATHER</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#hero" class="text-white/80 hover:text-leather-300 transition-colors duration-300 text-sm font-medium tracking-wide uppercase">Beranda</a>
+                    <a href="#produk" class="text-white/80 hover:text-leather-300 transition-colors duration-300 text-sm font-medium tracking-wide uppercase">Produk</a>
+                    <a href="#tentang" class="text-white/80 hover:text-leather-300 transition-colors duration-300 text-sm font-medium tracking-wide uppercase">Tentang</a>
+                    <a href="#ulasan" class="text-white/80 hover:text-leather-300 transition-colors duration-300 text-sm font-medium tracking-wide uppercase">Ulasan</a>
+                    <a href="#kontak" class="text-white/80 hover:text-leather-300 transition-colors duration-300 text-sm font-medium tracking-wide uppercase">Kontak</a>
+                    <a href="https://wa.me/6281338162319" target="_blank" class="ml-4 bg-gradient-to-r from-leather-500 to-leather-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:from-leather-400 hover:to-leather-600 transition-all duration-300 shadow-lg hover:shadow-leather-500/30 flex items-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        WhatsApp
+                    </a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-white p-2 hover:bg-white/10 rounded-lg transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-leather-950/95 backdrop-blur-xl border-t border-leather-800/30">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#hero" class="block text-white/80 hover:text-leather-300 py-3 px-4 rounded-lg hover:bg-white/5 transition-all text-sm font-medium tracking-wide uppercase mobile-link">Beranda</a>
+                <a href="#produk" class="block text-white/80 hover:text-leather-300 py-3 px-4 rounded-lg hover:bg-white/5 transition-all text-sm font-medium tracking-wide uppercase mobile-link">Produk</a>
+                <a href="#tentang" class="block text-white/80 hover:text-leather-300 py-3 px-4 rounded-lg hover:bg-white/5 transition-all text-sm font-medium tracking-wide uppercase mobile-link">Tentang</a>
+                <a href="#ulasan" class="block text-white/80 hover:text-leather-300 py-3 px-4 rounded-lg hover:bg-white/5 transition-all text-sm font-medium tracking-wide uppercase mobile-link">Ulasan</a>
+                <a href="#kontak" class="block text-white/80 hover:text-leather-300 py-3 px-4 rounded-lg hover:bg-white/5 transition-all text-sm font-medium tracking-wide uppercase mobile-link">Kontak</a>
+                <a href="https://wa.me/6281338162319" target="_blank" class="block text-center bg-gradient-to-r from-leather-500 to-leather-700 text-white py-3 px-4 rounded-lg text-sm font-semibold mt-3">WhatsApp Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero-bg min-h-screen flex items-center justify-center relative leather-texture-overlay">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/50"></div>
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="opacity-0 animate-fade-in-up">
+                <div class="inline-flex items-center gap-2 bg-leather-700/40 backdrop-blur-md border border-leather-500/30 rounded-full px-5 py-2 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-leather-300 animate-pulse"></span>
+                    <span class="text-leather-200 text-sm font-medium tracking-widest uppercase">Premium Leather Supplier</span>
+                </div>
+            </div>
+            <h1 class="opacity-0 animate-fade-in-up delay-200 font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-tight tracking-tight mb-6">
+                SIAMAC<br><span class="text-gradient">LEATHER</span>
+            </h1>
+            <p class="opacity-0 animate-fade-in-up delay-400 text-leather-200/80 text-lg sm:text-xl md:text-2xl font-light max-w-3xl mx-auto mb-4 leading-relaxed">
+                Supplier Kulit Premium dengan Kualitas Terbaik dari Garut
+            </p>
+            <p class="opacity-0 animate-fade-in-up delay-500 text-leather-300/60 text-sm sm:text-base max-w-2xl mx-auto mb-10">
+                Melayani dalam dan luar negeri · Buka 24 Jam
+            </p>
+            <div class="opacity-0 animate-fade-in-up delay-600 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#produk" class="shimmer-btn text-leather-950 px-8 py-4 rounded-full font-bold text-base tracking-wide shadow-2xl hover:shadow-leather-400/30 transition-shadow duration-300 inline-flex items-center justify-center gap-2">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                    Lihat Katalog
+                </a>
+                <a href="https://wa.me/6281338162319" target="_blank" class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-semibold text-base tracking-wide hover:bg-white/20 transition-all duration-300 inline-flex items-center justify-center gap-2">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
+            <a href="#produk" class="text-white/40 hover:text-leather-300 transition-colors">
+                <i data-lucide="chevrons-down" class="w-8 h-8"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="produk" class="bg-white py-20 md:py-28 relative">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-leather-300 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block text-leather-600 text-xs font-bold tracking-[0.25em] uppercase mb-4 bg-leather-50 px-4 py-2 rounded-full">Katalog Produk</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-leather-950 mb-4">Kulit Premium Pilihan</h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto">Koleksi kulit berkualitas tinggi untuk berbagai kebutuhan industri fashion dan kerajinan Anda</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8" id="product-grid"></div>
+        </div>
+    </section>
+
+    <section id="tentang" class="relative overflow-hidden">
+        <div class="bg-leather-950 py-20 md:py-28 relative leather-texture-overlay">
+            <div class="absolute inset-0 bg-gradient-to-br from-leather-950 via-leather-900/90 to-leather-950"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+                    <div class="scroll-reveal">
+                        <span class="inline-block text-leather-400 text-xs font-bold tracking-[0.25em] uppercase mb-4">Tentang Kami</span>
+                        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">Keunggulan <span class="text-gradient">SIAMAC LEATHER</span></h2>
+                        <p class="text-leather-200/70 text-lg leading-relaxed mb-8">
+                            SIAMAC LEATHER adalah supplier kulit premium terpercaya yang berlokasi di Garut — dikenal sebagai salah satu pusat industri kulit terbaik di Indonesia. Kami menyediakan berbagai jenis kulit berkualitas tinggi untuk memenuhi kebutuhan fashion, kerajinan, dan industri Anda.
+                        </p>
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4 group">
+                                <div class="w-12 h-12 rounded-xl bg-leather-700/50 border border-leather-600/30 flex items-center justify-center flex-shrink-0 group-hover:bg-leather-600/50 transition-colors">
+                                    <i data-lucide="clock" class="w-5 h-5 text-leather-300"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold mb-1">Buka 24 Jam</h4>
+                                    <p class="text-leather-200/60 text-sm">Selalu siap melayani kebutuhan kulit Anda kapan saja</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 group">
+                                <div class="w-12 h-12 rounded-xl bg-leather-700/50 border border-leather-600/30 flex items-center justify-center flex-shrink-0 group-hover:bg-leather-600/50 transition-colors">
+                                    <i data-lucide="globe" class="w-5 h-5 text-leather-300"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold mb-1">Layanan Domestik & Internasional</h4>
+                                    <p class="text-leather-200/60 text-sm">Melayani pengiriman dalam dan luar negeri dengan aman</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 group">
+                                <div class="w-12 h-12 rounded-xl bg-leather-700/50 border border-leather-600/30 flex items-center justify-center flex-shrink-0 group-hover:bg-leather-600/50 transition-colors">
+                                    <i data-lucide="award" class="w-5 h-5 text-leather-300"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold mb-1">Kualitas Premium Terjamin</h4>
+                                    <p class="text-leather-200/60 text-sm">Setiap lembar kulit melewati quality control ketat</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scroll-reveal">
+                        <div class="relative">
+                            <div class="bg-gradient-to-br from-leather-800/60 to-leather-900/60 rounded-2xl p-8 border border-leather-700/30 backdrop-blur-sm">
+                                <div class="space-y-6">
+                                    <div>
+                                        <p class="text-leather-400 text-xs font-bold tracking-widest uppercase mb-2">Lokasi</p>
+                                        <p class="text-white/90 text-base leading-relaxed">Jl. Jendral Sudirman No.105, Kota Kulon, Kec. Garut Kota, Kabupaten Garut, Jawa Barat 44182</p>
+                                    </div>
+                                    <div class="h-px bg-leather-700/40"></div>
+                                    <div>
+                                        <p class="text-leather-400 text-xs font-bold tracking-widest uppercase mb-2">Telepon / WhatsApp</p>
+                                        <a href="https://wa.me/6281338162319" target="_blank" class="text-leather-300 text-lg font-semibold hover:text-leather-200 transition-colors flex items-center gap-2">
+                                            0813-3816-2319
+                                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                                        </a>
+                                    </div>
+                                    <div class="h-px bg-leather-700/40"></div>
+                                    <div>
+                                        <p class="text-leather-400 text-xs font-bold tracking-widest uppercase mb-2">Jam Operasional</p>
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                                            <p class="text-white font-medium text-base">Buka 24 Jam Nonstop</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ulasan" class="bg-leather-50/50 py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block text-leather-600 text-xs font-bold tracking-[0.25em] uppercase mb-4 bg-white px-4 py-2 rounded-full shadow-sm">Ulasan Pelanggan</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-leather-950 mb-4">Apa Kata Mereka?</h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto">Kepercayaan pelanggan adalah prioritas utama kami. Berikut adalah umpan balik dari mitra setia kami.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8" id="reviews-grid"></div>
+        </div>
+    </section>
+
+    <section id="kontak" class="bg-white py-20 md:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-stretch">
+                <div class="lg:col-span-5 flex flex-col justify-between scroll-reveal">
+                    <div>
+                        <span class="inline-block text-leather-600 text-xs font-bold tracking-[0.25em] uppercase mb-4 bg-leather-50 px-4 py-2 rounded-full">Hubungi Kami</span>
+                        <h2 class="font-display text-4xl md:text-5xl font-bold text-leather-950 mb-6 leading-tight">Siap Memulai Proyek Anda?</h2>
+                        <p class="text-gray-500 text-lg leading-relaxed mb-8">
+                            Konsultasikan kebutuhan bahan kulit Anda kepada tim ahli kami. Kami siap memberikan rekomendasi jenis kulit terbaik dengan penawaran harga yang kompetitif.
+                        </p>
+                    </div>
+                    <div class="space-y-4 bg-leather-50 p-6 rounded-2xl border border-leather-100">
+                        <div class="flex items-center gap-4 text-gray-600">
+                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm flex-shrink-0 text-leather-600">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 font-medium uppercase tracking-wider">Email Resmi</p>
+                                <p class="text-sm font-semibold text-leather-950">info@siamacleather.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 text-gray-600">
+                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm flex-shrink-0 text-leather-600">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400 font-medium uppercase tracking-wider">Layanan Pelanggan</p>
+                                <p class="text-sm font-semibold text-leather-950">0813-3816-2319</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 scroll-reveal">
+                    <form id="contact-form" class="bg-white rounded-2xl p-8 border border-gray-100 shadow-xl shadow-gray-100/50 space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700 block">Nama Lengkap</label>
+                                <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-leather-400 focus:ring-2 focus:ring-leather-200/50 transition-all outline-none text-base" placeholder="Masukkan nama Anda">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700 block">Nomor WhatsApp</label>
+                                <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-leather-400 focus:ring-2 focus:ring-leather-200/50 transition-all outline-none text-base" placeholder="Contoh: 08123456xxx">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700 block">Jenis Kulit yang Diminati</label>
+                            <select id="product-interest" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-leather-400 focus:ring-2 focus:ring-leather-200/50 transition-all outline-none text-base bg-white">
+                                <option value="Semua Produk">Pilih jenis kulit...</option>
+                                <option value="Kulit Nappa">Kulit Nappa</option>
+                                <option value="Kulit Pull Up">Kulit Pull Up</option>
+                                <option value="Kulit Suede">Kulit Suede</option>
+                                <option value="Kulit Nabati (Vegtan)">Kulit Nabati (Vegtan)</option>
+                                <option value="Kulit Krom (Chrome Leather)">Kulit Krom (Chrome Leather)</option>
+                                <option value="Kulit Cetak Bermotif (Embossed)">Kulit Cetak Bermotif (Embossed)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700 block">Pesan atau Detail Kebutuhan</label>
+                            <textarea id="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-leather-400 focus:ring-2 focus:ring-leather-200/50 transition-all outline-none text-base resize-none" placeholder="Tuliskan detail pesanan atau pertanyaan Anda di sini..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-leather-600 to-leather-800 text-white font-bold text-base py-4 rounded-xl shadow-lg hover:from-leather-500 hover:to-leather-700 transition-all duration-300 flex items-center justify-center gap-2 group">
+                            <i data-lucide="send" class="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                            Kirim Pesan via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-leather-950 text-white/60 text-sm py-12 border-t border-leather-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <p class="font-display text-white font-bold tracking-widest text-lg">&copy; 2026 SIAMAC LEATHER. All Rights Reserved.</p>
+            <p class="text-white/40 max-w-md mx-auto">Penyedia Material Kulit Sapi dan Domba Garut Berkualitas Tinggi untuk Seluruh Dunia.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6281338162319" target="_blank" class="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300 whatsapp-float" title="Hubungi Kami Lewat WhatsApp">
+        <i data-lucide="message-circle" class="w-7 h-7 fill-white/10"></i>
+    </a>
+
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop bg-black/70 backdrop-blur-md">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-content shadow-2xl relative border border-gray-100">
+            <button id="close-modal-btn" class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors z-10 backdrop-blur-sm">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="grid sm:grid-cols-2">
+                <div class="h-64 sm:h-full relative overflow-hidden bg-gray-50 flex items-center justify-center">
+                    <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+                </div>
+                <div class="p-8 flex flex-col justify-between">
+                    <div>
+                        <span id="modal-tag" class="inline-block bg-leather-50 text-leather-700 text-xs font-bold px-3 py-1.5 rounded-full mb-4 border border-leather-200/50"></span>
+                        <h3 id="modal-title" class="font-display text-2xl font-bold text-leather-950 mb-3"></h3>
+                        <p id="modal-description" class="text-gray-500 text-sm leading-relaxed mb-6"></p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <p class="text-xs text-gray-400 font-medium uppercase tracking-wider mb-1">Rekomendasi Aplikasi</p>
+                            <p id="modal-usage" class="text-sm font-semibold text-gray-700"></p>
+                        </div>
+                        <button id="modal-cta-btn" class="w-full bg-gradient-to-r from-leather-600 to-leather-800 text-white font-bold py-3.5 rounded-xl shadow-lg hover:from-leather-500 hover:to-leather-700 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-24 right-6 z-50 bg-leather-950 border border-leather-700/50 backdrop-blur-xl text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 toast">
+        <div class="w-8 h-8 rounded-xl bg-leather-800 flex items-center justify-center text-leather-300">
+            <i data-lucide="check" class="w-4 h-4"></i>
+        </div>
+        <div>
+            <p class="text-sm font-bold">Pesan Terkirim</p>
+            <p class="text-xs text-white/60">Membuka WhatsApp untuk melanjutkan diskusi...</p>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const products = [
+            {
+                id: 1,
+                title: "Kulit Nappa",
+                tag: "Terpopuler",
+                image: "https://z-cdn-media.chatglm.cn/files/9d6ee1fa-14e3-4f9b-9686-2ca559646b9a.jpg?auth_key=1879593452-f19bca40a83e0df7ba22b9bca5b796d1-0-2fbe5cb4ff8373187c3315fb38c3666b",
+                desc: "Kulit bertekstur sangat halus, empuk (milky), dan sangat lentur. Memiliki ketahanan tinggi terhadap goresan ringan dan sangat nyaman digunakan.",
+                usage: "Sepatu Premium, Tas Mewah, Jaket Eksklusif, Dompet"
+            },
+            {
+                id: 2,
+                title: "Kulit Pull Up",
+                tag: "Klasik",
+                image: "https://images.unsplash.com/photo-1524383196944-f232aa6ec2a6?auto=format&fit=crop&q=80&w=600",
+                desc: "Kulit yang kaya akan kandungan minyak dan lilin alami. Memiliki efek degradasi warna (pull-up effect) yang indah saat diregangkan atau ditekuk, memberikan karakter vintage seiring waktu.",
+                usage: "Sepatu Boots, Tas Vintage, Ikat Pinggang, Aksesoris Klasik"
+            },
+            {
+                id: 3,
+                title: "Kulit Suede",
+                tag: "Fashion",
+                image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600",
+                desc: "Diproses dari bagian dalam kulit yang disemir untuk menghasilkan tekstur beludru (nap) yang lembut, elegan, dan memiliki sentuhan estetika yang sangat berkelas.",
+                usage: "Jaket Casual, Sepatu Loafers, Tas Fashion, Lapisan Dalam"
+            },
+            {
+                id: 4,
+                title: "Kulit Nabati (Vegtan)",
+                tag: "Artisan",
+                image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600",
+                desc: "Kulit natural yang disamak menggunakan ekstrak alami tumbuh-tumbuhan tanpa bahan kimia berbahaya. Sangat kaku di awal, namun akan melunak dan membentuk patina eksotis (perubahan warna alami) yang mewah.",
+                usage: "Dompet Handmade, Kerajinan Ukir, Sabuk Tebal, Strap Jam"
+            },
+            {
+                id: 5,
+                title: "Kulit Krom (Chrome Leather)",
+                tag: "Industri",
+                image: "https://images.unsplash.com/photo-1517548072212-be2069fa268f?auto=format&fit=crop&q=80&w=600",
+                desc: "Kulit yang disamak dengan persenyawaan kromium untuk menghasilkan lembaran kulit yang sangat stabil, tahan lama, tahan air, dan memiliki variasi warna yang konsisten.",
+                usage: "Sofa Rumah, Jok Mobil, Tas Kerja, Perlengkapan Safety"
+            },
+            {
+                id: 6,
+                title: "Kulit Cetak Bermotif",
+                tag: "Variasi",
+                image: "https://images.unsplash.com/photo-1564466809058-bf4114d55352?auto=format&fit=crop&q=80&w=600",
+                desc: "Kulit asli yang diberikan tekanan panas dengan plat bermotif khusus untuk menghasilkan tekstur eksotis imitasi seperti serat buaya (croco), kulit ular, saffiano, atau motif bintik jeruk.",
+                usage: "Tas Wanita Formal, Dompet Fashion, Sepatu Pantofel Motif"
+            }
+        ];
+
+        const reviews = [
+            { name: "Andi Wijaya", role: "Pengusaha Sepatu, Bandung", text: "Kualitas kulit nappa dari SIAMAC bener-bener juara. Halus, konsisten, dan respon adminnya cepet banget walaupun saya chat malem-malem.", rating: 5 },
+            { name: "Budi Santoso", role: "Crafter Dompet, Jogja", text: "Kulit vegtan-nya juara! Patina yang dihasilkan setelah beberapa bulan pemakaian sangat matang dan disukai pelanggan lokal maupun bule.", rating: 5 },
+            { name: "Siti Rahma", role: "Brand Owner Tas, Jakarta", text: "Sudah langganan lebih dari 2 tahun untuk proyek tas wanita. Kulit cetak croco dan pull up-nya selalu stabil kualitasnya di setiap batch.", rating: 5 }
+        ];
+
+        const productGrid = document.getElementById('product-grid');
+        products.forEach((p, index) => {
+            const card = document.createElement('div');
+            card.className = `product-card bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-md hover:shadow-2xl scroll-reveal relative flex flex-col justify-between`;
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.innerHTML = `
+                <div>
+                    <div class="h-64 overflow-hidden relative bg-gray-50 flex items-center justify-center">
+                        <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover card-img" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent card-overlay"></div>
+                        <span class="absolute top-4 left-4 premium-badge text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md z-10">${p.tag}</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-leather-950 mb-2 line-clamp-1">${p.title}</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed line-clamp-3 mb-4">${p.desc}</p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 pt-2">
+                    <button onclick="openProductModal(${p.id})" class="w-full bg-leather-50 hover:bg-leather-600 text-leather-800 hover:text-white font-semibold text-sm py-3 rounded-xl transition-all duration-300 border border-leather-200/50 hover:border-leather-600 flex items-center justify-center gap-2">
+                        Detail Spesifikasi
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+            productGrid.appendChild(card);
+        });
+
+        const reviewsGrid = document.getElementById('reviews-grid');
+        reviews.forEach(r => {
+            const card = document.createElement('div');
+            card.className = "review-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm scroll-reveal flex flex-col justify-between";
+            let stars = '';
+            for(let i=0; i<r.rating; i++) stars += '<i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>';
+            card.innerHTML = `
+                <div>
+                    <div class="flex gap-1 mb-4">${stars}</div>
+                    <p class="text-gray-600 italic text-sm leading-relaxed mb-6">"${r.text}"</p>
+                </div>
+                <div class="flex items-center gap-3 border-t border-gray-50 pt-4">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-leather-100 to-leather-200 flex items-center justify-center font-bold text-leather-800 text-sm">${r.name[0]}</div>
+                    <div>
+                        <h4 class="font-bold text-sm text-leather-950">${r.name}</h4>
+                        <p class="text-xs text-gray-400">${r.role}</p>
+                    </div>
+                </div>
+            `;
+            reviewsGrid.appendChild(card);
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        const modal = document.getElementById('product-modal');
+        function openProductModal(id) {
+            const p = products.find(prod => prod.id === id);
+            if(!p) return;
+            document.getElementById('modal-image').src = p.image;
+            document.getElementById('modal-image').alt = p.title;
+            document.getElementById('modal-tag').innerText = p.tag;
+            document.getElementById('modal-title').innerText = p.title;
+            document.getElementById('modal-description').innerText = p.desc;
+            document.getElementById('modal-usage').innerText = p.usage;
+            
+            document.getElementById('modal-cta-btn').onclick = () => {
+                const text = `Halo SIAMAC Leather, saya tertarik dengan produk *${p.title}* (${p.tag}). Bisa infokan harga dan minimal pemesanan?`;
+                window.open(`https://wa.me/6281338162319?text=${encodeURIComponent(text)}`, '_blank');
+            };
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const interest = document.getElementById('product-interest').value;
+            const message = document.getElementById('message').value;
+            
+            const waText = `*Formulir Kontak SIAMAC LEATHER*\n\n*Nama:* ${name}\n*WhatsApp:* ${phone}\n*Produk Diminati:* ${interest}\n*Pesan:* ${message}`;
+            
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                window.open(`https://wa.me/6281338162319?text=${encodeURIComponent(waText)}`, '_blank');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
